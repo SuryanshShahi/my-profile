@@ -26,7 +26,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section className="relative min-h-screen w-full flex items-center overflow-hidden">
       {/* Tunis Yellow Background Diagonal Shape */}
-      <div className="bg-[var(--primary)] fixed w-full h-[200%] -rotate-15 -top-1/2 -left-[85%] hidden lg:block z-0 pointer-events-none transition-colors duration-500" />
+      <div className="bg-[var(--primary)] absolute w-full h-[200%] -rotate-15 -top-1/2 -left-[85%] hidden lg:block z-0 pointer-events-none transition-colors duration-500" />
 
       {/* Desktop Top Right Quick Contact & Socials Block */}
       <div className="hidden lg:flex absolute top-9 right-28 z-20 flex-col items-end text-right gap-1 text-sm text-neutral-100 font-sans tracking-wide">

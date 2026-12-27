@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, Variants } from "framer-motion";
 import { useHome } from "./useHook";
 import Navbar from "@/components/navbar";
 import ThemeSwitcher from "@/components/themeSwitcher";
@@ -15,9 +15,33 @@ import PortfolioSection from "./sections/PortfolioSection";
 import ContactSection from "./sections/ContactSection";
 import BlogSection from "./sections/BlogSection";
 
+const pageVariants: Variants = {
+  enter: (direction: 1 | -1) => ({
+    opacity: 0,
+    y: direction > 0 ? 56 : -56,
+  }),
+  center: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.42,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+  exit: (direction: 1 | -1) => ({
+    opacity: 0,
+    y: direction > 0 ? -56 : 56,
+    transition: {
+      duration: 0.28,
+      ease: [0.4, 0, 1, 1],
+    },
+  }),
+};
+
 const HomeFeature: React.FC = () => {
   const {
     activeTab,
+    direction,
     handleTabChange,
     theme,
     handleThemeChange,
@@ -41,7 +65,7 @@ const HomeFeature: React.FC = () => {
   } = useHome();
 
   return (
-    <main className="relative min-h-screen bg-[#111111] text-white selection:bg-[var(--primary)] selection:text-white">
+    <main className="relative min-h-screen overflow-x-hidden bg-[#111111] text-white selection:bg-[var(--primary)] selection:text-white">
       {/* Floating Theme Customizer */}
       <ThemeSwitcher
         currentTheme={theme}
@@ -61,80 +85,53 @@ const HomeFeature: React.FC = () => {
       {/* Floating WhatsApp CTA Button */}
       <WhatsAppButton />
 
-      {/* Main Content with Animated Transitions */}
-      <div className="w-full">
-        <AnimatePresence mode="wait">
-          {activeTab === "home" && (
-            <motion.div
-              key="home"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.35, ease: "easeInOut" }}
-            >
+      {/* Main Content — Single Active View with Directional Snap Pager Transitions */}
+      <div className="w-full min-h-screen">
+        <AnimatePresence
+          mode="wait"
+          custom={direction}
+          initial={false}
+          onExitComplete={() => window.scrollTo({ top: 0, behavior: "instant" })}
+        >
+          <motion.div
+            key={activeTab}
+            custom={direction}
+            variants={pageVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            className="w-full min-h-screen"
+          >
+            {activeTab === "home" && (
               <HeroSection
                 onNavigate={handleTabChange}
                 onOpenProfileModal={() => setIsProfileModalOpen(true)}
               />
-            </motion.div>
-          )}
+            )}
 
-          {activeTab === "about" && (
-            <motion.div
-              key="about"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.35, ease: "easeInOut" }}
-            >
-              <AboutSection />
-            </motion.div>
-          )}
+            {activeTab === "about" && <AboutSection />}
 
-          {activeTab === "portfolio" && (
-            <motion.div
-              key="portfolio"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.35, ease: "easeInOut" }}
-            >
+            {activeTab === "portfolio" && (
               <PortfolioSection
                 projects={filteredProjects}
                 categoryFilter={categoryFilter}
                 onFilterChange={setCategoryFilter}
                 onSelectProject={setSelectedProject}
               />
-            </motion.div>
-          )}
+            )}
 
-          {activeTab === "contact" && (
-            <motion.div
-              key="contact"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.35, ease: "easeInOut" }}
-            >
+            {activeTab === "contact" && (
               <ContactSection
                 formik={formik}
                 formStatus={formStatus}
                 errorMessage={errorMessage}
               />
-            </motion.div>
-          )}
+            )}
 
-          {activeTab === "blog" && (
-            <motion.div
-              key="blog"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.35, ease: "easeInOut" }}
-            >
+            {activeTab === "blog" && (
               <BlogSection blogs={blogs} onSelectBlog={setSelectedBlog} />
-            </motion.div>
-          )}
+            )}
+          </motion.div>
         </AnimatePresence>
       </div>
 
