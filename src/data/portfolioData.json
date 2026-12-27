@@ -108,6 +108,19 @@
   ],
   "projects": [
     {
+      "id": "proj-vectra",
+      "title": "Vectra: Arrow Puzzle",
+      "category": "mobile",
+      "categoryLabel": "Mobile Puzzle Game",
+      "image": "/projects/vectra_thumb.jpg",
+      "originalImage": "/projects/vectra_thumb.jpg",
+      "client": "Pebbleboat",
+      "languages": ["Android", "Google Play", "Mobile Game", "UI/UX", "Haptics"],
+      "previewUrl": "https://play.google.com/store/apps/details?id=com.pebbleboat.arrows&hl=en_IN",
+      "date": "2026",
+      "description": "Vectra is a clean, minimalist arrow puzzle game where every tap matters. Arrows sit on a dotted grid, each pointing in one direction — tap the right ones in the right order to slide them off the board without a collision. Features endless handcrafted-style levels scaling across Easy, Medium, and Hard difficulties, daily puzzles with streaks, pinch-to-zoom and drag-to-pan for larger boards, smart hints, sound & haptic feedback, dark mode, and completion time tracking."
+    },
+    {
       "id": "proj-chakkiwala",
       "title": "Chakkiwaala",
       "category": "mobile",
